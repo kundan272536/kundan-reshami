@@ -741,62 +741,187 @@ function lamp(a, b, t, s) {
 function toranTop(t) { for (let i = 0; i < 13; i++) { const x = i * 28.5, len = i % 2 ? 1 : 2; for (let j = 0; j <= len; j++) marigold(C, x + Math.sin(t / 600 + i) * j * 2, 14 + j * 20 + Math.sin(i * 1.4) * 4, 13 - j * 1.5, (i + j) % 2 ? YE : OR) } }
 /* ---- cartoon dulha & dulhan, drawn on canvas ---- */
 const path = (x, d, f, s, w) => { const p = new Path2D(d); if (f) { x.fillStyle = f; x.fill(p) } if (s) { x.strokeStyle = s; x.lineWidth = w || 1.5; x.lineCap = x.lineJoin = 'round'; x.stroke(p) } };
-const skin = (x, a, b, r) => { const g = x.createRadialGradient(a - r * .25, b - r * .25, r * .2, a, b, r * 1.45); g.addColorStop(0, '#ffe0c2'); g.addColorStop(.75, '#f7c49c'); g.addColorStop(1, '#e8a87e'); return g };
-/* young face: big glossy eyes set low, tiny nose, small soft chin */
+const skin = (x, a, b, r) => { const g = x.createRadialGradient(a - r * .28, b - r * .3, r * .12, a, b, r * 1.4); g.addColorStop(0, '#ffe8d2'); g.addColorStop(.68, '#f8caa4'); g.addColorStop(1, '#e7a980'); return g };
+const irisGrad = (x, a, b, r) => { const g = x.createLinearGradient(a, b - r, a, b + r); g.addColorStop(0, '#2a1209'); g.addColorStop(.55, '#592c14'); g.addColorStop(1, '#8c4c26'); return g };
+/* young couple face: clean-shaven groom, sparkling big eyes, rosy cheeks, soft chin */
 function face(x, girl, o, t) {
-  const blink = o.happy || (t % 3400) < 130;
-  E(x, -41, 6, 7, 10, '#f0b68c'); E(x, 41, 6, 7, 10, '#f0b68c');
-  path(x, girl ? 'M-39-8C-42-56 42-56 39-8C38 20 18 49 0 49S-38 20-39-8Z' : 'M-39-8C-42-56 42-56 39-8C39 18 34 34 17 46Q0 54-17 46C-34 34-39 18-39-8Z', skin(x, 0, 0, 46));
-  [-25, 25].forEach(a => { const g = x.createRadialGradient(a, 18, 1, a, 18, 11); g.addColorStop(0, girl ? '#ff6f8899' : '#ff7f7055'); g.addColorStop(1, '#ff7f7000'); E(x, a, 18, 11, 8, g) });
-  [-17, 17].forEach(a => {
+  const blink = (t % 3600) < 130;
+  // ears
+  [-36, 36].forEach(a => { E(x, a, 7, 5.5, 8.5, '#f0b68c'); E(x, a, 7, 2.7, 4.8, '#dc986e') });
+  // youthful soft heart-oval face
+  path(x, girl ? 'M-36-6C-38-50 38-50 36-6C35 21 19 42 0 43C-19 42-35 21-36-6Z' : 'M-37-6C-39-50 39-50 37-6C36 22 21 43 0 44C-21 43-36 22-37-6Z', skin(x, 0, 0, 44), '#c98964', 1.2);
+  // soft rosy forehead highlight
+  const fh = x.createRadialGradient(-8, -22, 2, -6, -20, 22); fh.addColorStop(0, '#fff5eb44'); fh.addColorStop(1, '#fff5eb00'); E(x, -6, -20, 22, 16, fh);
+  // rosy cheeks
+  [-22, 22].forEach(a => { const g = x.createRadialGradient(a, 16, 1, a, 16, 10.5); g.addColorStop(0, girl ? '#ff6f8fa8' : '#ff8a7a66'); g.addColorStop(1, '#ff7f7000'); E(x, a, 16, 10.5, 7.5, g) });
+  // expressive young eyes & brows
+  [-15.5, 15.5].forEach(a => {
     const d = a < 0 ? -1 : 1;
-    path(x, `M${a - 9} ${-14 + (d < 0 ? 1 : -1)}Q${a} -20 ${a + 9} ${-14 + (d > 0 ? 1 : -1)}`, null, '#3b1f14', girl ? 1.8 : 3);
-    if (blink) path(x, `M${a - 10} 5Q${a} -6 ${a + 10} 5`, null, '#2a140c', 3.2);
-    else {
-      E(x, a, 2, 9, 7.6, '#fff'); E(x, a, 2.5, 6, 7, '#5a2d14'); E(x, a, 3, 3.4, 4.2, '#170904'); E(x, a + 2.2, 0, 2.2, 2.3, '#fff');
-      path(x, `M${a - 10} 0Q${a} -9.5 ${a + 10} 0`, null, '#22100a', girl ? 3 : 2.4);
-      if (girl) path(x, `M${a + d * 10} -2L${a + d * 15} -7M${a + d * 7} -6L${a + d * 10} -12`, null, '#22100a', 2);
+    // soft eyebrows
+    path(x, girl ? `M${a - 8.5} ${-11.5 + (d < 0 ? 1 : -.5)}Q${a} -17.5 ${a + 8.5} ${-11.5 + (d > 0 ? 1 : -.5)}` : `M${a - 9} ${-12.5 + (d < 0 ? .6 : -.4)}Q${a} -18 ${a + 9} ${-12.5 + (d > 0 ? .6 : -.4)}`, null, '#381c12', girl ? 1.8 : 2.5);
+    if (blink || o.happy && !girl && (t % 3600) < 220) {
+      path(x, `M${a - 8.5} 4.5Q${a} -4.5 ${a + 8.5} 4.5`, null, '#2a130b', 2.6);
+      if (girl) path(x, `M${a + d * 7} 3L${a + d * 11} 0.5`, null, '#2a130b', 1.6);
+    } else if (o.happy && girl) {
+      path(x, `M${a - 8.5} 5Q${a} -5 ${a + 8.5} 5`, null, '#2a130b', 2.6);
+      path(x, `M${a + d * 7.5} 3L${a + d * 12} -0.5M${a + d * 5} 0.5L${a + d * 8.5} -3.5`, null, '#2a130b', 1.6);
+    } else {
+      // upper eyelid soft shadow
+      path(x, `M${a - 9} -2.5Q${a} -9 ${a + 9} -2.5`, null, '#d9967280', 2.2);
+      // white sclera
+      E(x, a, 3, 9.2, 8.2, '#ffffff');
+      // iris & pupil
+      E(x, a, 3.2, 6.2, 7.1, irisGrad(x, a, 3.2, 7.1));
+      E(x, a, 3.5, 3.3, 4.0, '#120703');
+      // glossy double catchlights
+      E(x, a + 2.4, 0.2, 2.3, 2.4, '#fff');
+      E(x, a - 2.2, 5.4, 1.05, 1.05, '#ffffffdd');
+      // upper lash line / kajal
+      path(x, `M${a - 9.8} 1Q${a} -8.5 ${a + 9.8} 1`, null, '#200f09', girl ? 3 : 2.3);
+      if (girl) {
+        path(x, `M${a + d * 8.5} -1L${a + d * 13.5} -5M${a + d * 6} -3.8L${a + d * 9.5} -8.5`, null, '#200f09', 1.7);
+        path(x, `M${a - 6.5} 9.8Q${a} 11.4 ${a + 6.5} 9.8`, null, '#2a130b66', 1.1);
+      }
     }
   });
-  path(x, 'M1 6Q0 14-4 18Q0 20 4 18', null, '#d98d66', 1.8);
-  if (!girl) path(x, 'M0 24C-5 22-10 23-13 27C-7 26-3 27 0 26C3 27 7 26 13 27C10 23 5 22 0 24Z', '#2a150dcc');
-  if (o.happy) { path(x, 'M-10 27Q0 43 10 27Q0 30-10 27Z', '#b02a40'); path(x, 'M-7 28.5Q0 31 7 28.5L5.5 31.5Q0 33-5.5 31.5Z', '#fff') }
-  else if (girl) { path(x, 'M-8 29Q-4 25.5 0 28Q4 25.5 8 29Q0 38-8 29Z', '#e0355c'); path(x, 'M-8 29Q0 32 8 29', null, '#9c1c3c', 1) }
-  else path(x, 'M-9 29Q0 37 9 29', null, '#b5564a', 2.6);
+  // cute tiny nose
+  path(x, 'M-1.2 10.5Q0 14.8 2 14.2', null, '#cf8560', 1.5);
+  E(x, -0.2, 11.8, 1.1, 0.8, '#fff2e4aa');
+  // youthful smile (clean-shaven groom!)
+  if (o.happy) {
+    path(x, 'M-9.5 23Q0 36.5 9.5 23Q0 26.8-9.5 23Z', '#b82e48');
+    path(x, 'M-7.2 24.4Q0 27 7.2 24.4L5.6 27.6Q0 29-5.6 27.6Z', '#fffdf8');
+    E(x, 0, 30.8, 4.2, 2.3, '#f0788c');
+  } else if (girl) {
+    path(x, 'M-7.5 24.8Q-3.6 22.5 0 24.2Q3.6 22.5 7.5 24.8Q0 32.8-7.5 24.8Z', '#e04266');
+    path(x, 'M-7.5 24.8Q0 27.5 7.5 24.8', null, '#a32040', 1);
+    E(x, -1.5, 27.8, 1.8, 0.7, '#ff9cb3aa');
+  } else {
+    path(x, 'M-8.5 24.2Q0 32.8 8.5 24.2', null, '#a84c42', 2.2);
+    E(x, -9, 23.6, 1.2, 0.7, '#d9886e88'); E(x, 9, 23.6, 1.2, 0.7, '#d9886e88');
+  }
 }
 /* person(ctx, x, y, scale, {girl, cloth, trim, happy, tilt, pose}) */
 function person(x, cx, cy, s, o, t) {
   const girl = o.girl, c = o.cloth, tr = o.trim || '#f2c14e';
   x.save(); x.translate(cx, cy + Math.sin(t / 520 + cx) * 1.6); x.scale(s, s);
-  if (girl) { path(x, 'M-52-8C-62-72 62-72 52-8C56 30 66 62 74 100L-74 100C-66 62-56 30-52-8Z', c[1]); path(x, 'M-44-6C-52 40-50 70-40 92L40 92C50 70 52 40 44-6Z', '#1c0f0c') }
-  const g = x.createLinearGradient(-60, 40, 60, 150); g.addColorStop(0, c[0]); g.addColorStop(1, c[1]);
-  path(x, 'M-10 36H10V62H-10Z', '#eeb48b');
-  path(x, girl ? 'M-15 55C-36 59-47 75-52 150H52C47 75 36 59 15 55Q0 70-15 55Z' : 'M-18 55C-46 58-56 72-58 150H58C56 72 46 58 18 55Q0 70-18 55Z', g, tr, 2);
-  if (o.pose == 'up') [-1, 1].forEach(d => { const w = Math.sin(t / 130 + d * 2 + cx) * 7; path(x, `M${d * 34} 78Q${d * 72} 68 ${d * 70} ${18 + w}`, null, c[0], 13); E(x, d * 70, 12 + w, 8, 9, '#f7c49c') });
-  else if (o.pose == 'namaste') { path(x, 'M-38 86Q-40 130-8 108M38 86Q40 130 8 108', null, c[1], 12); path(x, 'M0 74C-8 86-9 100-8 112H8C9 100 8 86 0 74Z', '#f7c49c', '#d08a64'); path(x, 'M0 76V110', null, '#b06f48') }
-  else { path(x, 'M-38 80Q-50 116-20 132M38 80Q50 116 20 132', null, c[1], 12); E(x, -15, 134, 9, 7, '#f7c49c'); E(x, 15, 134, 9, 7, '#f7c49c') }
+  // flowing bridal odhani/dupatta & hair behind shoulders
   if (girl) {
-    path(x, 'M-24 60Q0 96 24 60', null, '#f2c14e', 6); path(x, 'M-30 60Q0 122 30 60', null, '#f2c14e', 3); E(x, 0, 92, 6, 7, '#c1173a');
-  } else {
-    path(x, 'M0 68V142', null, tr, 2); [86, 104, 122].forEach(y => E(x, 0, y, 3, 3, '#fff0b8'));
-    if (o.mala) for (let i = 0; i <= 16; i++) { const u = i / 16, a = -22 + u * 44, y = 60 + Math.sin(u * Math.PI) * 58; E(x, a, y, 5, 5, i % 2 ? '#f7a21b' : '#d92545') }
+    const dv = x.createLinearGradient(0, -52, 0, 134); dv.addColorStop(0, c[0]); dv.addColorStop(1, c[1]);
+    path(x, 'M-48-10C-60-68 60-68 48-10C58 34 68 72 78 134L-78 134C-68 72-58 34-48-10Z', dv, tr, 2);
+    // tiny gold buttis on veil
+    for (let i = -2; i <= 2; i += 2) { E(x, i * 24, 18 + Math.abs(i) * 4, 1.8, 1.8, '#ffe28f99'); E(x, i * 27, 56, 1.8, 1.8, '#ffe28f88') }
+    // dark silky hair behind neck
+    path(x, 'M-42-8C-46 28-44 62-36 96L36 96C44 62 46 28 42-8Z', '#1f110d');
   }
-  x.translate(0, 0); x.rotate((o.tilt || 0) + Math.sin(t / 900 + cy) * .025);
-  x.translate(0, 44); x.scale(1.01, 1.01); x.translate(0, -44);
-  face(x, girl, o, t);
+  const g = x.createLinearGradient(-56, 42, 56, 150); g.addColorStop(0, c[0]); g.addColorStop(1, c[1]);
+  // neck + soft chin shadow
+  path(x, 'M-9 36H9V61H-9Z', '#efb78e');
+  E(x, 0, 44, 10, 5.5, '#c9855e66');
+  // body / outfit
   if (girl) {
-    path(x, 'M-43 4C-52-56 48-64 43 4C40-16 36-22 30-28C14-18-14-20-22-38C-30-26-40-18-43 4Z', '#2a1410'); path(x, 'M-18-40Q6-50 30-36', null, '#ffffff30', 3); path(x, 'M-40-6Q-50 24-40 44M40-6Q50 24 40 44', null, '#2a1410', 7);
-    path(x, 'M-44-4C-56-62 56-62 44-4C40-44 20-52 0-52S-40-44-44-4Z', c[0], tr, 3);
-    path(x, 'M0-50V-30', null, '#f2c14e', 2); E(x, 0, -27, 5, 6, '#f2c14e'); E(x, 0, -27, 2.2, 2.6, '#c1173a'); E(x, 0, -14, 2.3, 2.3, '#c1173a');
-    [-41, 41].forEach(a => { E(x, a, 14, 4, 4, '#f2c14e'); path(x, `M${a - 6} 26Q${a} 14 ${a + 6} 26Z`, '#f2c14e') });
-    x.strokeStyle = '#f2c14e'; x.lineWidth = 1.6; x.beginPath(); x.arc(9, 13, 4.5, 0, 6.3); x.stroke();
+    // fitted blouse + flared lehenga skirt
+    path(x, 'M-15 55C-34 59-42 70-44 96H44C42 70 34 59 15 55Q0 68-15 55Z', g, tr, 1.8);
+    const sk = x.createLinearGradient(-54, 96, 54, 150); sk.addColorStop(0, c[0]); sk.addColorStop(.55, c[1]); sk.addColorStop(1, c[1]);
+    path(x, 'M-44 96C-48 114-53 134-56 150H56C53 134 48 114 44 96Z', sk, tr, 2);
+    // delicate lehenga pleats
+    [-26, -13, 0, 13, 26].forEach(p => path(x, `M${p * .82} 97L${p * 1.1} 148`, null, '#ffffff1f', 1.4));
+    // embroidered waistband
+    path(x, 'M-44 96H44', null, tr, 3.2);
+    // diagonal dupatta drape across torso
+    path(x, 'M-29 58C-16 84 8 106 43 114L40 124C2 115-24 92-36 62Z', c[0] + 'd8', tr, 1.2);
+    // gold choker & rani haar necklace
+    path(x, 'M-15 56Q0 67 15 56', null, '#f4c756', 4.2);
+    E(x, 0, 62.5, 2.8, 3.2, '#c1173a');
+    path(x, 'M-23 58Q0 90 23 58', null, '#f4c756', 2.4);
+    for (let i = -2; i <= 2; i++) E(x, i * 6.5, 72.5 - i * i * 1.1, 1.8, 1.8, '#fff7de');
+    E(x, 0, 77, 4.4, 5.2, '#f4c756'); E(x, 0, 77, 2.3, 2.9, '#c1173a');
+  } else {
+    // tailored young sherwani / kurta
+    path(x, 'M-17 55C-40 58-49 72-52 150H52C49 72 40 58 17 55Q0 66-17 55Z', g, tr, 1.8);
+    // subtle vertical brocade shading
+    [-26, 26].forEach(p => path(x, `M${p} 64V146`, null, '#ffffff12', 1.5));
+    // bandhgala collar
+    path(x, 'M-13 52Q0 62 13 52L13 62Q0 71-13 62Z', c[0], tr, 1.8);
+    // front placket & buttons
+    path(x, 'M0 68V148', null, tr, 2);
+    [82, 98, 114, 130].forEach(y => E(x, 0, y, 2.8, 2.8, '#fff2c2'));
+    // stole drape strip over shoulder
+    path(x, 'M22 57C28 84 26 116 20 148L34 148C39 116 40 84 32 60Z', c[1], tr, 1.2);
+    // floral varmala garland
+    if (o.mala) {
+      for (let i = 0; i <= 18; i++) {
+        const u = i / 18, a = -23 + u * 46, y = 59 + Math.sin(u * Math.PI) * 55;
+        E(x, a, y, 4.6, 4.6, i % 3 == 0 ? '#e02d4d' : i % 3 == 1 ? '#fff4dc' : '#f7a520');
+      }
+      E(x, 0, 115, 5.2, 5.8, '#c81c3e');
+    }
+  }
+  // arms & hands
+  if (o.pose == 'up') {
+    [-1, 1].forEach(d => {
+      const w = Math.sin(t / 130 + d * 2 + cx) * 7;
+      path(x, `M${d * 33} 74Q${d * 68} 62 ${d * 66} ${20 + w}`, null, c[0], 11.5);
+      path(x, `M${d * 33} 74Q${d * 68} 62 ${d * 66} ${20 + w}`, null, tr, 1.2);
+      if (girl) { E(x, d * 66, 26 + w, 6.2, 2.4, '#f4c756'); E(x, d * 66, 29.5 + w, 6.2, 2.2, '#d11c40') }
+      E(x, d * 66, 13 + w, 7.2, 8.2, '#f8caa4'); E(x, d * 61, 14 + w, 3, 4.2, '#f8caa4');
+    });
+  } else if (o.pose == 'namaste') {
+    path(x, 'M-35 78Q-42 122-8 104M35 78Q42 122 8 104', null, c[1], 11);
+    if (girl) { [-1, 1].forEach(d => { E(x, d * 12, 102, 2.5, 5.8, '#f4c756'); E(x, d * 15, 103.5, 2.2, 5.4, '#d11c40') }) }
+    path(x, 'M0 73C-7.5 85-8.5 98-7.5 110H7.5C8.5 98 7.5 85 0 73Z', '#f8caa4', '#c9855e', 1.2);
+    path(x, 'M0 75V108', null, '#b87650', 1.2);
+  } else {
+    path(x, 'M-36 74Q-48 110-19 128M36 74Q48 110 19 128', null, c[1], 11);
+    if (girl) { [-1, 1].forEach(d => { E(x, d * 24, 124, 3.2, 5.8, '#f4c756'); E(x, d * 28, 122, 2.8, 5.2, '#d11c40') }) }
+    E(x, -14, 130, 8, 6.2, '#f8caa4'); E(x, 14, 130, 8, 6.2, '#f8caa4');
+  }
+  // head tilt & breathe
+  x.rotate((o.tilt || 0) + Math.sin(t / 900 + cy) * .022);
+  face(x, girl, o, t);
+  // hair, bridal veil & groom turban / stylish young hair
+  if (girl) {
+    // soft sleek center-parted hair hugging temples
+    path(x, 'M-39 4C-46-52 46-52 39 4C37-18 28-30 0-38C-28-30-37-18-39 4Z', '#23120d');
+    path(x, 'M-35-10C-39 6-39 24-34 38', null, '#23120d', 6);
+    path(x, 'M35-10C39 6 39 24 34 38', null, '#23120d', 6);
+    // glossy hair sheen
+    path(x, 'M-22-30Q-10-40 2-36M22-30Q12-40 2-36', null, '#ffffff2e', 2.4);
+    // graceful bridal dupatta arch resting back behind bangs
+    path(x, 'M-43-12C-54-60 54-60 43-12C40-36 22-46 0-46S-40-36-43-12Z', c[0], tr, 2.6);
+    // delicate pearl trim dots on front dupatta edge
+    for (let i = -3; i <= 3; i++) { const u = i / 3; E(x, u * 30, -45 + u * u * 11, 1.5, 1.5, '#fff6dc') }
+    // maang tikka & tiny red bindi
+    path(x, 'M0-46V-27', null, '#f4c756', 1.8);
+    E(x, 0, -25, 4.6, 5.4, '#f4c756'); E(x, 0, -25, 2.2, 2.6, '#c1173a'); E(x, 0, -19.2, 1.5, 1.5, '#fff8e6');
+    E(x, 0, -13.5, 2.3, 2.3, '#d11234'); E(x, 0, -16.8, 0.9, 0.9, '#fff7de');
+    // gold jhumka earrings with pearl drops
+    [-36, 36].forEach(a => {
+      E(x, a, 14, 3.6, 3.6, '#f4c756');
+      path(x, `M${a - 5.5} 25Q${a} 14.5 ${a + 5.5} 25Z`, '#f4c756', '#b8831f', .8);
+      [-3.2, 0, 3.2].forEach(dx => E(x, a + dx, 26.8, 1.3, 1.3, '#fff8e4'));
+    });
+    // delicate gold nath (nose ring) + tiny chain
+    x.strokeStyle = '#f4c756'; x.lineWidth = 1.4; x.beginPath(); x.arc(5.5, 14.8, 4.4, 0, 6.29); x.stroke();
+    E(x, 9.6, 15.8, 1.2, 1.2, '#fff8e4');
+    path(x, 'M9.8 14.5Q22 14 34 11', null, '#f4c756aa', .9);
   } else if (o.turban) {
-    path(x, 'M-42-22C-46-4-40 6-38 8C-36-6-32-14-22-22ZM42-22C46-4 40 6 38 8C36-6 32-14 22-22Z', '#1c100b');
-    path(x, 'M-43-18C-52-66-10-78 4-70C36-78 56-50 43-18C20-32-20-32-43-18Z', o.turban, tr, 2);
-    path(x, 'M-40-28Q0-52 40-34M-36-42Q0-66 34-52M-24-56Q2-74 22-66', null, '#ffffff55', 3);
-    path(x, 'M0-38C-12-52-6-64 2-74C6-60 14-52 0-38Z', '#f7e19a'); E(x, 0, -38, 7, 8, '#f2c14e'); E(x, 0, -38, 3.2, 4, '#0f7a5a');
-  } else { path(x, 'M-42-2C-52-40-34-58-14-56C-8-76 34-76 40-56C52-44 48-20 42-2C40-18 36-26 30-30C12-22-10-28-16-36C-22-26-36-22-42-2Z', '#1c100b'); path(x, 'M-14-52Q6-68 30-56', null, '#ffffff30', 4) }
-  if (o.tilak) { const k = Math.min(1, o.tilak / 5); path(x, `M0-15V${-15 - 17 * Math.max(.35, k)}`, null, '#d1001f', 3 + k * 3); E(x, 0, -14, 3 + k, 3 + k, '#d1001f'); for (let i = 1; i < o.tilak && i < 6; i++) E(x, [-4, 4, -2, 3, 0][i - 1], [-20, -24, -28, -18, -31][i - 1], 1.5, 2.4, '#fff6dc') }
+    // neat young side hair peeking under turban
+    path(x, 'M-38-20C-41-4-37 6-35 8C-34-4-30-14-24-22ZM38-20C41-4 37 6 35 8C34-4 30-14 24-22Z', '#1f120d');
+    // royal layered saafa/pagdi (clears forehead above y=-32 for tilak!)
+    path(x, 'M-40-22C-49-64-10-76 4-68C36-76 52-48 40-22C18-35-18-35-40-22Z', o.turban, tr, 2);
+    path(x, 'M-37-32Q0-52 37-36M-33-45Q0-64 32-50M-20-58Q2-72 20-64', null, '#ffffff4d', 2.6);
+    path(x, 'M-39-24Q0-36 39-24', null, tr, 2);
+    // kalgi / sarpech brooch + feather plume
+    path(x, 'M1-41C-8-54-2-66 8-76C10-62 12-50 1-41Z', '#fff0be', '#e2b755', 1);
+    E(x, 0, -40, 6.2, 7.2, '#f4c756'); E(x, 0, -40, 3, 3.8, '#0f8a64'); E(x, 0, -32.2, 1.5, 1.5, '#fff8e6');
+  } else {
+    // stylish modern young groom haircut (voluminous side-swept quiff)
+    path(x, 'M-38-4C-46-38-32-56-12-54C-4-72 30-72 38-52C48-40 45-18 38-4C36-18 32-28 24-31C10-24-8-26-16-34C-24-24-32-18-38-4Z', '#1f120d');
+    path(x, 'M-16-48Q8-64 28-50', null, '#ffffff2e', 3.4);
+    path(x, 'M-35-14Q-31-24-24-30', null, '#ffffff1f', 2);
+  }
+  if (o.tilak) { const k = Math.min(1, o.tilak / 5); path(x, `M0-15V${-15 - 15 * Math.max(.35, k)}`, null, '#d1001f', 3 + k * 2.5); E(x, 0, -14, 2.8 + k, 2.8 + k, '#d1001f'); for (let i = 1; i < o.tilak && i < 6; i++) E(x, [-3.8, 3.8, -2, 2.8, 0][i - 1], [-19, -22, -26, -17.5, -28.5][i - 1], 1.4, 2.2, '#fff6dc') }
   x.restore();
 }
 const DULHA = { cloth: ['#fff1cf', '#d6b06a'], turban: '#c1173a' };
@@ -1052,23 +1177,64 @@ const up = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 $$('.stg,.stack,.rec2,.jny,.map,.bless,#count,#scr').forEach(e => e.classList.add('rise'));
 $$('.rise,#knot').forEach(e => up.observe(e));
 
-/* ---- music: used only if song.mp3 sits next to index.html ---- */
-let music = null;
+/* ---- music: plays music.mp3 sitting next to index.html ---- */
+let music = null, fadeTimer = 0;
 const playBtn = $('#play');
-function label() { playBtn.textContent = music.paused ? '▶ Music' : '❚❚ Music'; playBtn.setAttribute('aria-label', music.paused ? 'Play music' : 'Pause music') }
-async function loadSong() {
-  try {
-    const res = await fetch('song.mp3'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) return;
-    music = new Audio(URL.createObjectURL(await res.blob())); music.loop = true;
-    music.onplay = music.onpause = label;
-  } catch (_) { }
+function label() {
+  if (!music) return;
+  playBtn.textContent = music.paused ? '▶ Music' : '❚❚ Music';
+  playBtn.setAttribute('aria-label', music.paused ? 'Play music' : 'Pause music');
+}
+function loadSong() {
+  return new Promise(resolve => {
+    const a = new Audio();
+    a.loop = true;
+    a.preload = 'auto';
+    a.onplay = a.onpause = label;
+    a.addEventListener('error', () => {
+      if (music === a) {
+        music = null;
+        playBtn.classList.remove('show');
+        if (opened) $('#song').classList.add('show');
+      }
+      resolve();
+    }, { once: true });
+    a.addEventListener('canplay', resolve, { once: true });
+    music = a;
+    a.src = 'music.mp3';
+    a.load();
+    setTimeout(resolve, 1500);
+  });
 }
 function startSong() {
-  music.volume = 0; music.play().catch(label);
-  let v = 0; const f = setInterval(() => { v = Math.min(.35, v + .015); music.volume = v; if (v >= .35) clearInterval(f) }, 120);
+  if (!music) return;
+  clearInterval(fadeTimer);
+  music.volume = 0;
+  music.play().then(() => {
+    let v = 0;
+    fadeTimer = setInterval(() => {
+      if (!music || music.paused) return clearInterval(fadeTimer);
+      v = Math.min(.35, v + .015);
+      music.volume = v;
+      if (v >= .35) clearInterval(fadeTimer);
+    }, 120);
+  }).catch(label);
 }
-playBtn.onclick = () => music.paused ? music.play().catch(label) : music.pause();
-document.addEventListener('visibilitychange', () => { if (!music) return; if (document.hidden) { music.wasOn = !music.paused; music.pause() } else if (music.wasOn) music.play().catch(label) });
+playBtn.onclick = () => {
+  if (!music) return;
+  if (music.paused) {
+    if (music.volume < .35) music.volume = .35;
+    music.play().catch(label);
+  } else {
+    clearInterval(fadeTimer);
+    music.pause();
+  }
+};
+document.addEventListener('visibilitychange', () => {
+  if (!music) return;
+  if (document.hidden) { music.wasOn = !music.paused; clearInterval(fadeTimer); music.pause(); }
+  else if (music.wasOn) { if (music.volume < .35) music.volume = .35; music.play().catch(label); }
+});
 
 /* ---- open the book ---- */
 let ready = false, opened = false;
