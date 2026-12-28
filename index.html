@@ -759,12 +759,9 @@ function face(x, girl, o, t) {
     const d = a < 0 ? -1 : 1;
     // soft eyebrows
     path(x, girl ? `M${a - 8.5} ${-11.5 + (d < 0 ? 1 : -.5)}Q${a} -17.5 ${a + 8.5} ${-11.5 + (d > 0 ? 1 : -.5)}` : `M${a - 9} ${-12.5 + (d < 0 ? .6 : -.4)}Q${a} -18 ${a + 9} ${-12.5 + (d > 0 ? .6 : -.4)}`, null, '#381c12', girl ? 1.8 : 2.5);
-    if (blink || o.happy && !girl && (t % 3600) < 220) {
+    if (blink) {
       path(x, `M${a - 8.5} 4.5Q${a} -4.5 ${a + 8.5} 4.5`, null, '#2a130b', 2.6);
       if (girl) path(x, `M${a + d * 7} 3L${a + d * 11} 0.5`, null, '#2a130b', 1.6);
-    } else if (o.happy && girl) {
-      path(x, `M${a - 8.5} 5Q${a} -5 ${a + 8.5} 5`, null, '#2a130b', 2.6);
-      path(x, `M${a + d * 7.5} 3L${a + d * 12} -0.5M${a + d * 5} 0.5L${a + d * 8.5} -3.5`, null, '#2a130b', 1.6);
     } else {
       // upper eyelid soft shadow
       path(x, `M${a - 9} -2.5Q${a} -9 ${a + 9} -2.5`, null, '#d9967280', 2.2);
@@ -789,9 +786,12 @@ function face(x, girl, o, t) {
   E(x, -0.2, 11.8, 1.1, 0.8, '#fff2e4aa');
   // youthful smile (clean-shaven groom!)
   if (o.happy) {
-    path(x, 'M-9.5 23Q0 36.5 9.5 23Q0 26.8-9.5 23Z', '#b82e48');
-    path(x, 'M-7.2 24.4Q0 27 7.2 24.4L5.6 27.6Q0 29-5.6 27.6Z', '#fffdf8');
-    E(x, 0, 30.8, 4.2, 2.3, '#f0788c');
+    const mp = new Path2D('M-9.5 23Q0 38.5 9.5 23Q0 26.5-9.5 23Z');
+    x.save(); x.fillStyle = '#b82e48'; x.fill(mp); x.clip(mp);
+    path(x, 'M-8.5 22.8H8.5V27.6Q0 29-8.5 27.6Z', '#fffdf8');
+    E(x, 0, 30.8, 5, 2.8, '#f0788c');
+    x.restore();
+    path(x, 'M-9.5 23Q0 38.5 9.5 23', null, '#8f1f36', 1.1);
   } else if (girl) {
     path(x, 'M-7.5 24.8Q-3.6 22.5 0 24.2Q3.6 22.5 7.5 24.8Q0 32.8-7.5 24.8Z', '#e04266');
     path(x, 'M-7.5 24.8Q0 27.5 7.5 24.8', null, '#a32040', 1);
@@ -808,7 +808,7 @@ function person(x, cx, cy, s, o, t) {
   // flowing bridal odhani/dupatta & hair behind shoulders
   if (girl) {
     const dv = x.createLinearGradient(0, -52, 0, 134); dv.addColorStop(0, c[0]); dv.addColorStop(1, c[1]);
-    path(x, 'M-48-10C-60-68 60-68 48-10C58 34 68 72 78 134L-78 134C-68 72-58 34-48-10Z', dv, tr, 2);
+    path(x, 'M-48-10C-60-76 60-76 48-10C58 34 68 72 78 134L-78 134C-68 72-58 34-48-10Z', dv, tr, 2);
     // tiny gold buttis on veil
     for (let i = -2; i <= 2; i += 2) { E(x, i * 24, 18 + Math.abs(i) * 4, 1.8, 1.8, '#ffe28f99'); E(x, i * 27, 56, 1.8, 1.8, '#ffe28f88') }
     // dark silky hair behind neck
@@ -882,13 +882,13 @@ function person(x, cx, cy, s, o, t) {
   // hair, bridal veil & groom turban / stylish young hair
   if (girl) {
     // soft sleek center-parted hair hugging temples
-    path(x, 'M-39 4C-46-52 46-52 39 4C37-18 28-30 0-38C-28-30-37-18-39 4Z', '#23120d');
+    path(x, 'M-39 4C-46-58 46-58 39 4C37-18 28-30 0-38C-28-30-37-18-39 4Z', '#23120d');
     path(x, 'M-35-10C-39 6-39 24-34 38', null, '#23120d', 6);
     path(x, 'M35-10C39 6 39 24 34 38', null, '#23120d', 6);
     // glossy hair sheen
     path(x, 'M-22-30Q-10-40 2-36M22-30Q12-40 2-36', null, '#ffffff2e', 2.4);
     // graceful bridal dupatta arch resting back behind bangs
-    path(x, 'M-43-12C-54-60 54-60 43-12C40-36 22-46 0-46S-40-36-43-12Z', c[0], tr, 2.6);
+    path(x, 'M-43-12C-56-72 56-72 43-12C40-36 22-46 0-46S-40-36-43-12Z', c[0], tr, 2.6);
     // delicate pearl trim dots on front dupatta edge
     for (let i = -3; i <= 3; i++) { const u = i / 3; E(x, u * 30, -45 + u * u * 11, 1.5, 1.5, '#fff6dc') }
     // maang tikka & tiny red bindi
@@ -921,7 +921,7 @@ function person(x, cx, cy, s, o, t) {
     path(x, 'M-16-48Q8-64 28-50', null, '#ffffff2e', 3.4);
     path(x, 'M-35-14Q-31-24-24-30', null, '#ffffff1f', 2);
   }
-  if (o.tilak) { const k = Math.min(1, o.tilak / 5); path(x, `M0-15V${-15 - 15 * Math.max(.35, k)}`, null, '#d1001f', 3 + k * 2.5); E(x, 0, -14, 2.8 + k, 2.8 + k, '#d1001f'); for (let i = 1; i < o.tilak && i < 6; i++) E(x, [-3.8, 3.8, -2, 2.8, 0][i - 1], [-19, -22, -26, -17.5, -28.5][i - 1], 1.4, 2.2, '#fff6dc') }
+  if (o.tilak) { const k = Math.min(1, o.tilak / 5); path(x, `M0-15V${-15 - 12 * Math.max(.35, k)}`, null, '#d1001f', 3 + k * 2.4); E(x, 0, -14, 2.8 + k, 2.8 + k, '#d1001f'); for (let i = 1; i < o.tilak && i < 6; i++) E(x, [-3.8, 3.8, -2, 2.8, 0][i - 1], [-18.5, -21, -24.5, -17.5, -27][i - 1], 1.4, 2.2, '#fff6dc') }
   x.restore();
 }
 const DULHA = { cloth: ['#fff1cf', '#d6b06a'], turban: '#c1173a' };
