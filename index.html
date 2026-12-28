@@ -2260,10 +2260,96 @@
       color: #f3e3c0;
       margin-bottom: 14px
     }
+
+    /* language switch button */
+    #langBtn {
+      position: fixed;
+      top: calc(12px + env(safe-area-inset-top));
+      right: 12px;
+      z-index: 55;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 4px;
+      border-radius: 999px;
+      background: #2a0b18e8;
+      border: 1.5px solid #d9b45f;
+      box-shadow: 0 4px 16px #00000055, inset 0 0 0 1px #f6d98b22;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      cursor: pointer;
+      font: 600 11.5px/1 Montserrat, 'Noto Sans Devanagari', 'Nirmala UI', sans-serif;
+      color: #f3e3c0
+    }
+
+    #langBtn span {
+      padding: 6px 10px;
+      border-radius: 999px;
+      transition: background .25s, color .25s
+    }
+
+    #langBtn span.on {
+      background: linear-gradient(135deg, #f9e6a8, #c99733);
+      color: #3a0b18
+    }
+
+    /* Devanagari typography */
+    html[lang="hi"] body {
+      font-family: 'Noto Sans Devanagari', 'Nirmala UI', 'Kohinoor Devanagari', Montserrat, sans-serif
+    }
+
+    html[lang="hi"] .serif,
+    html[lang="hi"] h1,
+    html[lang="hi"] h2,
+    html[lang="hi"] h3,
+    html[lang="hi"] .day,
+    html[lang="hi"] .st b,
+    html[lang="hi"] #guest,
+    html[lang="hi"] #vow,
+    html[lang="hi"] #jmsg,
+    html[lang="hi"] .pola p,
+    html[lang="hi"] .stxt .big {
+      font-family: 'Noto Serif Devanagari', 'Nirmala UI', 'Kohinoor Devanagari', 'Playfair Display', serif;
+      font-style: normal
+    }
+
+    html[lang="hi"] h1 {
+      line-height: 1.25
+    }
+
+    html[lang="hi"] .dt p,
+    html[lang="hi"] .cap,
+    html[lang="hi"] .stxt p,
+    html[lang="hi"] .pass p,
+    html[lang="hi"] #date .scr p {
+      letter-spacing: .04em !important
+    }
+
+    html[lang="hi"] [data-type] i {
+      letter-spacing: 0
+    }
+
+    html[lang="hi"] #jsvg text {
+      font-family: 'Noto Sans Devanagari', 'Nirmala UI', sans-serif
+    }
+
+    html[lang="hi"] #fit .amp {
+      font-size: min(8.5vw, 32px);
+      font-style: normal;
+      line-height: 1.25;
+      margin: 2px 0
+    }
   </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&display=swap"
+    rel="stylesheet">
 </head>
 
 <body class="lock">
+  <button type="button" id="langBtn" aria-label="Switch language to Hindi"><span data-l="en" class="on">EN</span><span
+      data-l="hi">हिंदी</span></button>
 
   <div id="intro">
     <div class="stage">
@@ -2273,8 +2359,8 @@
         <div class="seal"><img class="gan" data-g width="112" alt="Lord Ganesha"></div>
         <div class="dt">
           <p style="font-size:13px;font-weight:600">॥ श्री गणेशाय नमः ॥</p>
-          <p class="serif" style="color:#f9e2a0;font-size:30px">Kundan &amp; Reshami</p>
-          <p style="font-size:11px;letter-spacing:.3em">SHAHI NIMANTRAN</p>
+          <p class="serif" style="color:#f9e2a0;font-size:30px" data-i18n="coupleDoor">Kundan &amp; Reshami</p>
+          <p style="font-size:11px;letter-spacing:.3em" data-i18n="shahiDoor">SHAHI NIMANTRAN</p>
         </div>
       </div>
     </div>
@@ -2308,12 +2394,12 @@
           <img class="gan bl" data-g alt="Lord Ganesha">
           <p id="guest" class="bl">Aap saadar aamantrit hain</p>
           <div class="jharokha bl"><img src="photos/couple.jpg" alt="Kundan and Reshami"></div>
-          <h1 data-type>Kundan</h1>
-          <p class="p bl">Son of Upendra Prasad &amp; Rekha Devi</p>
-          <div class="amp bl">&amp;</div>
-          <h1 data-type>Reshami</h1>
-          <p class="p bl">Daughter of Sunil Prasad &amp; Vimal Devi</p>
-          <p class="cap bl">15 · 03 · 2027 · Patna</p>
+          <h1 data-type="groom">Kundan</h1>
+          <p class="p bl" data-i18n="groomParents">Son of Upendra Prasad &amp; Rekha Devi</p>
+          <div class="amp bl" data-i18n="heroAmp">&amp;</div>
+          <h1 data-type="bride">Reshami</h1>
+          <p class="p bl" data-i18n="brideParents">Daughter of Sunil Prasad &amp; Vimal Devi</p>
+          <p class="cap bl" data-i18n="heroCap">15 · 03 · 2027 · Patna</p>
         </div>
       </div>
       <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -2322,39 +2408,40 @@
     </section>
 
     <section id="stars">
-      <h2 class="bl">Sitaron Mein Likha</h2>
-      <p class="sub bl">Tap the sky and watch our stars find each other again</p>
+      <h2 class="bl" data-i18n="starsTitle">Sitaron Mein Likha</h2>
+      <p class="sub bl" data-i18n="starsSub">Tap the sky and watch our stars find each other again</p>
       <canvas id="sc" role="img" aria-label="Stars forming the letters K and R with a heart"></canvas>
     </section>
 
     <section id="date">
-      <h2 class="bl">Shubh Muhurat</h2>
-      <p class="sub bl">Rub the golden card with your finger to reveal the date</p>
+      <h2 class="bl" data-i18n="dateTitle">Shubh Muhurat</h2>
+      <p class="sub bl" data-i18n="dateSub">Rub the golden card with your finger to reveal the date</p>
       <div class="scr" id="scr">
         <img class="c" data-rose="1" style="left:0;top:0" alt=""><img class="c" data-rose="0" style="right:0;top:0"
           alt=""><img class="c" data-rose="0" style="left:0;bottom:0" alt=""><img class="c" data-rose="1"
           style="right:0;bottom:0" alt="">
         <img class="gan" data-g width="60" alt="">
-        <p style="letter-spacing:.3em;font-weight:600;font-size:12px;margin-top:6px">MONDAY</p>
-        <div class="day">15</div>
-        <p class="serif" style="font-size:25px">March 2027</p>
-        <p style="font-weight:600;font-size:13px;margin-top:6px">Pheras at 7:00 PM</p>
+        <p style="letter-spacing:.3em;font-weight:600;font-size:12px;margin-top:6px" data-i18n="scrDay">MONDAY</p>
+        <div class="day" data-i18n="scrNum">15</div>
+        <p class="serif" style="font-size:25px" data-i18n="scrMonth">March 2027</p>
+        <p style="font-weight:600;font-size:13px;margin-top:6px" data-i18n="scrTime">Pheras at 7:00 PM</p>
         <canvas id="foil" width="600" height="660"></canvas>
       </div>
-      <button id="reveal">Or tap here to reveal</button>
+      <button id="reveal" data-i18n="revealBtn">Or tap here to reveal</button>
       <div id="count" aria-label="Countdown to the pheras">
-        <div><b>0</b><span>days</span></div>
-        <div><b>00</b><span>hrs</span></div>
-        <div><b>00</b><span>min</span></div>
-        <div><b>00</b><span>sec</span></div>
+        <div><b>0</b><span data-i18n="days">days</span></div>
+        <div><b>00</b><span data-i18n="hrs">hrs</span></div>
+        <div><b>00</b><span data-i18n="min">min</span></div>
+        <div><b>00</b><span data-i18n="sec">sec</span></div>
       </div>
-      <a class="btn" id="cal" target="_blank" rel="noopener">📅 Add to calendar</a>
-      <div><a class="btn alt" id="cal2" download="Kundan-Reshami-wedding.ics">iPhone / other calendar</a></div>
+      <a class="btn" id="cal" target="_blank" rel="noopener" data-i18n="calBtn">📅 Add to calendar</a>
+      <div><a class="btn alt" id="cal2" download="Kundan-Reshami-wedding.ics" data-i18n="cal2Btn">iPhone / other
+          calendar</a></div>
     </section>
 
     <section id="fest">
-      <h2 class="bl">Rasmon Ka Safar</h2>
-      <p class="sub bl">Choose a function and perform the ritual yourself</p>
+      <h2 class="bl" data-i18n="festTitle">Rasmon Ka Safar</h2>
+      <p class="sub bl" data-i18n="festSub">Choose a function and perform the ritual yourself</p>
       <div class="path" id="path"></div>
       <div class="stg">
         <div class="stgin" id="stg">
@@ -2372,8 +2459,8 @@
     </section>
 
     <section id="phere">
-      <h2 class="bl">Saat Phere</h2>
-      <p class="sub bl">Tap seven times and walk the sacred circle with us</p>
+      <h2 class="bl" data-i18n="phereTitle">Saat Phere</h2>
+      <p class="sub bl" data-i18n="phereSub">Tap seven times and walk the sacred circle with us</p>
       <div class="ring rise" id="ring">
         <div class="fire"><i></i><i></i><i></i></div>
         <div class="kund"></div>
@@ -2386,21 +2473,21 @@
     </section>
 
     <section id="story">
-      <h2 class="bl">Our Story</h2>
-      <p class="sub bl">Swipe a photo away to see the next one</p>
+      <h2 class="bl" data-i18n="storyTitle">Our Story</h2>
+      <p class="sub bl" data-i18n="storySub">Swipe a photo away to see the next one</p>
       <div class="stack" id="stack">
         <figure class="pola"><img src="photos/couple.jpg"
             alt="Kundan and Reshami sitting together against snowy mountains">
-          <p>Two hearts, one horizon</p>
+          <p data-i18n="pola1">Two hearts, one horizon</p>
         </figure>
         <figure class="pola"><img src="photos/kundan-edit.png" alt="Kundan">
-          <p>Kundan, the groom</p>
+          <p data-i18n="pola2">Kundan, the groom</p>
         </figure>
         <figure class="pola"><img src="photos/reshami.jpg" alt="Reshami in the snow">
-          <p>Reshami, the bride</p>
+          <p data-i18n="pola3">Reshami, the bride</p>
         </figure>
       </div>
-      <button class="btn alt" id="flipnext">Next photo ›</button>
+      <button class="btn alt" id="flipnext" data-i18n="nextPhoto">Next photo ›</button>
     </section>
 
     <section id="reception">
@@ -2423,34 +2510,35 @@
             </g>
           </svg>
           <div class="stxt">
-            <p style="font-size:11.5px;letter-spacing:.3em;font-weight:600">JOIN US FOR THE</p>
-            <h2>Grand<br>Reception</h2>
-            <p class="big">17 March 2027</p>
-            <p style="font-weight:600">Wednesday · 7:00 PM onwards</p>
-            <p style="margin-top:10px">Naya Tola, Gaurichak, Patna – 07</p>
-            <p style="font-size:12.5px">Traditional dress code</p>
+            <p style="font-size:11.5px;letter-spacing:.3em;font-weight:600" data-i18n="recJoin">JOIN US FOR THE</p>
+            <h2 data-i18n-html="recTitle">Grand<br>Reception</h2>
+            <p class="big" data-i18n="recDate">17 March 2027</p>
+            <p style="font-weight:600" data-i18n="recTime">Wednesday · 7:00 PM onwards</p>
+            <p style="margin-top:10px" data-i18n="recPlace">Naya Tola, Gaurichak, Patna – 07</p>
+            <p style="font-size:12.5px" data-i18n="recDress">Traditional dress code</p>
           </div>
           <div class="curt l"></div>
           <div class="curt r"></div>
           <div class="valance"></div>
-          <p class="ctap">Parda uthaiye ✨</p>
+          <p class="ctap" data-i18n="curtainTap">Parda uthaiye ✨</p>
         </div>
         <div class="pass">
           <div class="m">
-            <p style="font-size:10.5px;letter-spacing:.25em;font-weight:600">SHAHI MEHMAAN PASS</p>
+            <p style="font-size:10.5px;letter-spacing:.25em;font-weight:600" data-i18n="passTop">SHAHI MEHMAAN PASS</p>
             <p class="serif" id="pname" style="font-size:20px;line-height:1.3;overflow-wrap:anywhere">Aap aur Aapka
               Parivaar</p>
-            <p style="font-size:12px;font-weight:600">Kundan &amp; Reshami · Reception</p>
+            <p style="font-size:12px;font-weight:600" data-i18n="passSub">Kundan &amp; Reshami · Reception</p>
           </div>
-          <div class="st"><b>17</b>MAR 2027</div>
+          <div class="st"><b data-i18n="passNum">17</b><span data-i18n="passMon">MAR 2027</span></div>
         </div>
       </div>
-      <p style="margin-top:18px"><a class="btn" id="recdir" target="_blank" rel="noopener">Reception directions</a></p>
+      <p style="margin-top:18px"><a class="btn" id="recdir" target="_blank" rel="noopener" data-i18n="recDir">Reception
+          directions</a></p>
     </section>
 
     <section id="loc">
-      <h2 class="bl">Mandap Tak Ka Safar</h2>
-      <p class="sub bl">Ride along to the venue. Tap the picture to open Google Maps</p>
+      <h2 class="bl" data-i18n="locTitle">Mandap Tak Ka Safar</h2>
+      <p class="sub bl" data-i18n="locSub">Ride along to the venue. Tap the picture to open Google Maps</p>
       <a class="jny" id="map" target="_blank" rel="noopener" aria-label="Open venue in Google Maps">
         <svg id="jsvg" viewBox="0 0 340 410" font-family="Montserrat,sans-serif" font-size="11" font-weight="600"
           fill="#fdf0d2">
@@ -2559,12 +2647,12 @@
             stroke-dasharray="1 8" />
           <rect x="208" y="136" width="84" height="8" rx="3" fill="#a5561f" />
           <text x="250" y="126" text-anchor="middle" font-size="26">🔥</text>
-          <text x="250" y="163" text-anchor="middle">Shaadi Mandap</text>
-          <text x="62" y="398" text-anchor="middle">Aap 🏠</text><text x="196" y="394">90 Feet Road</text><text x="78"
-            y="270">Road No. 04</text>
-          <text x="18" y="132" font-size="15" fill="#ffe39a">Indira Nagar</text><text x="18" y="148"
-            font-weight="400">Patna</text><text x="18" y="164" font-size="9" font-weight="400"
-            opacity=".75">Illustration, not to scale</text>
+          <text x="250" y="163" text-anchor="middle" data-i18n="svgMandap">Shaadi Mandap</text>
+          <text x="62" y="398" text-anchor="middle" data-i18n="svgYou">Aap 🏠</text><text x="196" y="394"
+            data-i18n="svgRd90">90 Feet Road</text><text x="78" y="270" data-i18n="svgRd04">Road No. 04</text>
+          <text x="18" y="132" font-size="15" fill="#ffe39a" data-i18n="svgArea">Indira Nagar</text><text x="18" y="148"
+            font-weight="400" data-i18n="svgCity">Patna</text><text x="18" y="164" font-size="9" font-weight="400"
+            opacity=".75" data-i18n="svgNote">Illustration, not to scale</text>
           <g id="band"><text text-anchor="middle" font-size="19" y="6">🥁</text></g>
           <g id="car">
             <ellipse cy="10" rx="24" ry="5" fill="#0006" />
@@ -2581,20 +2669,20 @@
         </svg>
       </a>
       <p id="jmsg" aria-live="polite">Baraat nikalne wali hai…</p>
-      <button id="again">↺ Safar dobara dekhein</button>
-      <p class="addr" id="addr">Indira Nagar Road No. 04, near 90 Feet Road, Patna</p>
-      <div class="row"><a class="btn" id="dir" target="_blank" rel="noopener">Get directions</a><button class="btn alt"
-          id="copy">Copy address</button></div>
+      <button id="again" data-i18n="againBtn">↺ Safar dobara dekhein</button>
+      <p class="addr" id="addr" data-i18n="venueAddr">Indira Nagar Road No. 04, near 90 Feet Road, Patna</p>
+      <div class="row"><a class="btn" id="dir" target="_blank" rel="noopener" data-i18n="dirBtn">Get
+          directions</a><button class="btn alt" id="copy" data-i18n="copyBtn">Copy address</button></div>
     </section>
 
     <section id="bless">
       <div class="bless">
-        <h2 class="bl">Aapka Intezaar Rahega</h2>
-        <p>Your presence and blessings will make our day complete.</p>
+        <h2 class="bl" data-i18n="blessTitle">Aapka Intezaar Rahega</h2>
+        <p data-i18n="blessText">Your presence and blessings will make our day complete.</p>
         <div class="diyas" id="diyas"></div>
-        <p class="sub" style="margin:4px 0 0">Aashirwad ke 5 diye jalayein</p>
-        <div class="row"><button class="btn" id="phool">🌸 Phool barsayein</button><a class="btn alt" id="rsvp"
-            target="_blank" rel="noopener">✅ Hum aayenge</a></div>
+        <p class="sub" style="margin:4px 0 0" data-i18n="diyaSub">Aashirwad ke 5 diye jalayein</p>
+        <div class="row"><button class="btn" id="phool" data-i18n="phoolBtn">🌸 Phool barsayein</button><a
+            class="btn alt" id="rsvp" target="_blank" rel="noopener" data-i18n="rsvpBtn">✅ Hum aayenge</a></div>
         <p id="bn" aria-live="polite"></p>
       </div>
     </section>
@@ -2612,12 +2700,14 @@
         </g>
       </svg>
       <img class="gan bl" data-g width="90" alt="Lord Ganesha">
-      <h2 class="bl" style="margin-top:14px">We can't wait to celebrate with you</h2>
-      <p class="bl" style="margin-top:14px">With love, the families of<br><b>Upendra Prasad &amp; Sunil Prasad</b></p>
+      <h2 class="bl" style="margin-top:14px" data-i18n="footTitle">We can't wait to celebrate with you</h2>
+      <p class="bl" style="margin-top:14px" data-i18n-html="footFam">With love, the families of<br><b>Upendra Prasad
+          &amp; Sunil Prasad</b></p>
     </footer>
   </main>
 
-  <a class="btn" id="song" href="https://www.youtube.com/shorts/lvwKCSMPSNQ" target="_blank" rel="noopener"><b>♫</b> Our
+  <a class="btn" id="song" href="https://www.youtube.com/shorts/lvwKCSMPSNQ" target="_blank" rel="noopener"
+    data-i18n-html="songBtn"><b>♫</b> Our
     song</a>
   <div id="milan" aria-hidden="true"><img class="a" src="photos/kundan-face1.jpg" alt=""><b>❤</b><img class="b"
       src="photos/reshami-face.jpeg" alt=""></div>
@@ -2633,6 +2723,254 @@
     $('#map').href = MAPS_LINK || gmap(VENUE);
     $('#dir').href = MAPS_LINK || "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(VENUE);
     $('#recdir').href = gmap("Naya Tola, Gaurichak, Patna, Bihar");
+
+    /* ---- Hindi / English language switch ---- */
+    const I18N = {
+      en: {
+        title: "Kundan & Reshami — Wedding Invitation",
+        coupleDoor: "Kundan & Reshami",
+        shahiDoor: "SHAHI NIMANTRAN",
+        bookAria: "Open the palace doors",
+        hint: "✨ Darwaza kholne ke liye tap karein ✨",
+        groom: "Kundan",
+        bride: "Reshami",
+        heroAmp: "&",
+        groomParents: "Son of Upendra Prasad & Rekha Devi",
+        brideParents: "Daughter of Sunil Prasad & Vimal Devi",
+        heroCap: "15 · 03 · 2027 · Patna",
+        guestDefault: "Aap saadar aamantrit hain",
+        guestNamed: g => `Priya ${g}, aap saadar aamantrit hain`,
+        starsTitle: "Sitaron Mein Likha",
+        starsSub: "Tap the sky and watch our stars find each other again",
+        dateTitle: "Shubh Muhurat",
+        dateSub: "Rub the golden card with your finger to reveal the date",
+        scrDay: "MONDAY",
+        scrNum: "15",
+        scrMonth: "March 2027",
+        scrTime: "Pheras at 7:00 PM",
+        foilTop: "Scratch here",
+        foilBot: "✨ shubh tithi ✨",
+        revealBtn: "Or tap here to reveal",
+        days: "days", hrs: "hrs", min: "min", sec: "sec",
+        calBtn: "📅 Add to calendar",
+        cal2Btn: "iPhone / other calendar",
+        calTitle: "Kundan & Reshami – Wedding",
+        calDesc: "Baraat & Pheras. Pheras at 7:00 PM. Dress: festive, red & gold.",
+        calLoc: "Indira Nagar Road No. 04, near 90 Feet Road, Patna, Bihar",
+        calFile: "Kundan-Reshami-wedding.ics",
+        festTitle: "Rasmon Ka Safar",
+        festSub: "Choose a function and perform the ritual yourself",
+        phereTitle: "Saat Phere",
+        phereSub: "Tap seven times and walk the sacred circle with us",
+        vowInit: "Shubh agni ke saakshi mein…",
+        vowDone: " 💞 Saat phere poore!",
+        pbtnFirst: "🔥 Pehla phera lein",
+        pbtnNext: n => `🔥 Phera ${n} / 7`,
+        pbtnAgain: "↺ Phir se",
+        storyTitle: "Our Story",
+        storySub: "Swipe a photo away to see the next one",
+        pola1: "Two hearts, one horizon",
+        pola2: "Kundan, the groom",
+        pola3: "Reshami, the bride",
+        nextPhoto: "Next photo ›",
+        recJoin: "JOIN US FOR THE",
+        recTitle: "Grand<br>Reception",
+        recDate: "17 March 2027",
+        recTime: "Wednesday · 7:00 PM onwards",
+        recPlace: "Naya Tola, Gaurichak, Patna – 07",
+        recDress: "Traditional dress code",
+        curtainTap: "Parda uthaiye ✨",
+        passTop: "SHAHI MEHMAAN PASS",
+        passDefault: "Aap aur Aapka Parivaar",
+        passSub: "Kundan & Reshami · Reception",
+        passNum: "17",
+        passMon: "MAR 2027",
+        recDir: "Reception directions",
+        locTitle: "Mandap Tak Ka Safar",
+        locSub: "Ride along to the venue. Tap the picture to open Google Maps",
+        svgMandap: "Shaadi Mandap",
+        svgYou: "Aap 🏠",
+        svgRd90: "90 Feet Road",
+        svgRd04: "Road No. 04",
+        svgArea: "Indira Nagar",
+        svgCity: "Patna",
+        svgNote: "Illustration, not to scale",
+        jIdle: "Baraat nikalne wali hai…",
+        jDrive: "Baraat chal padi hai… 🎺",
+        jArrived: "Pahunch gaye! Aapka swagat hai 🙏",
+        againBtn: "↺ Safar dobara dekhein",
+        venueAddr: "Indira Nagar Road No. 04, near 90 Feet Road, Patna",
+        dirBtn: "Get directions",
+        copyBtn: "Copy address",
+        copied: "Address copied ✓",
+        copyFail: "Press and hold the address",
+        blessTitle: "Aapka Intezaar Rahega",
+        blessText: "Your presence and blessings will make our day complete.",
+        diyaSub: "Aashirwad ke 5 diye jalayein",
+        phoolBtn: "🌸 Phool barsayein",
+        rsvpBtn: "✅ Hum aayenge",
+        rsvpMsg: "Badhai ho Kundan & Reshami! Hum shaadi mein zaroor aayenge. 🎉",
+        bnFlowers: n => `Dhanyavaad! Aapne ${n} baar phool barsaye 🌸`,
+        bnDiyas: "Aapka aashirwad mil gaya. Dhanyavaad! 🙏",
+        footTitle: "We can't wait to celebrate with you",
+        footFam: "With love, the families of<br><b>Upendra Prasad &amp; Sunil Prasad</b>",
+        songBtn: "<b>♫</b> Our song",
+        playOn: "❚❚ Music",
+        playOff: "▶ Music",
+        playAriaOn: "Pause music",
+        playAriaOff: "Play music",
+        langAria: "Switch language to Hindi",
+        spinAria: "Loading",
+        scAria: "Stars forming the letters K and R with a heart",
+        countAria: "Countdown to the pheras",
+        curtainAria: "Open the curtain",
+        mapAria: "Open venue in Google Maps",
+        swagatAria: "Cartoon bride and groom greeting guests with namaste",
+        knotAria: "Gathbandhan knot",
+        diyaAria: n => `Light diya ${n}`,
+        altGanesh: "Lord Ganesha",
+        altCouple: "Kundan and Reshami",
+        altGroom: "Kundan",
+        altBride: "Reshami",
+        altCoupleSnow: "Kundan and Reshami sitting together against snowy mountains",
+        altBrideSnow: "Reshami in the snow",
+        vows: [
+          'Pehla vachan: ghar mein ann aur apnapan kabhi kam na ho.',
+          'Doosra vachan: har mushkil mein ek doosre ki taaqat banenge.',
+          'Teesra vachan: mehnat aur imaandari se ghar mein barkat layenge.',
+          'Chautha vachan: dono parivaron ko ek parivaar maanenge.',
+          'Paanchva vachan: aane wali peedhi ko pyaar aur sanskaar denge.',
+          'Chhatha vachan: sukh aur dukh, har mausam mein saath rahenge.',
+          'Saatvan vachan: umar bhar sabse pakke dost rahenge.'
+        ]
+      },
+      hi: {
+        title: "कुंदन एवं रेशमी — विवाह निमंत्रण",
+        coupleDoor: "कुंदन एवं रेशमी",
+        shahiDoor: "शाही निमंत्रण",
+        bookAria: "महल के दरवाज़े खोलें",
+        hint: "✨ दरवाज़ा खोलने के लिए टैप करें ✨",
+        groom: "कुंदन",
+        bride: "रेशमी",
+        heroAmp: "एवं",
+        groomParents: "सुपुत्र: श्री उपेंद्र प्रसाद एवं श्रीमती रेखा देवी",
+        brideParents: "सुपुत्री: श्री सुनील प्रसाद एवं श्रीमती विमल देवी",
+        heroCap: "१५ · ०३ · २०२७ · पटना",
+        guestDefault: "आप सादर आमंत्रित हैं",
+        guestNamed: g => `प्रिय ${g}, आप सादर आमंत्रित हैं`,
+        starsTitle: "सितारों में लिखा",
+        starsSub: "आकाश पर टैप करें और देखें हमारे सितारे फिर कैसे मिलते हैं",
+        dateTitle: "शुभ मुहूर्त",
+        dateSub: "तारीख़ जानने के लिए सुनहरे कार्ड को उँगली से रगड़ें",
+        scrDay: "सोमवार",
+        scrNum: "१५",
+        scrMonth: "मार्च २०२७",
+        scrTime: "शुभ फेरे · शाम ७:०० बजे",
+        foilTop: "यहाँ खुरचें",
+        foilBot: "✨ शुभ तिथि ✨",
+        revealBtn: "या यहाँ टैप करके देखें",
+        days: "दिन", hrs: "घंटे", min: "मिनट", sec: "सेकंड",
+        calBtn: "📅 कैलेंडर में जोड़ें",
+        cal2Btn: "आईफ़ोन / अन्य कैलेंडर",
+        calTitle: "कुंदन एवं रेशमी – शुभ विवाह",
+        calDesc: "बारात एवं फेरे। शुभ फेरे शाम ७:०० बजे। परिधान: उत्सव, लाल एवं सुनहरा।",
+        calLoc: "इंदिरा नगर रोड नं. ०४, ९० फ़ीट रोड के पास, पटना, बिहार",
+        calFile: "कुंदन-रेशमी-विवाह.ics",
+        festTitle: "रस्मों का सफ़र",
+        festSub: "कोई समारोह चुनें और रस्म खुद निभाएँ",
+        phereTitle: "सात फेरे",
+        phereSub: "सात बार टैप करें और हमारे साथ सात फेरे पूरे करें",
+        vowInit: "शुभ अग्नि के साक्षी में…",
+        vowDone: " 💞 सात फेरे पूरे हुए!",
+        pbtnFirst: "🔥 पहला फेरा लें",
+        pbtnNext: n => `🔥 फेरा ${hiNum(n)} / ७`,
+        pbtnAgain: "↺ फिर से",
+        storyTitle: "हमारी कहानी",
+        storySub: "अगली तस्वीर देखने के लिए फ़ोटो को स्वाइप करें",
+        pola1: "दो दिल, एक मंज़िल",
+        pola2: "कुंदन, दूल्हा",
+        pola3: "रेशमी, दुल्हन",
+        nextPhoto: "अगली तस्वीर ›",
+        recJoin: "आप सादर आमंत्रित हैं",
+        recTitle: "भव्य<br>स्वागत समारोह",
+        recDate: "१७ मार्च २०२७",
+        recTime: "बुधवार · शाम ७:०० बजे से",
+        recPlace: "नया टोला, गौरीचक, पटना – ०७",
+        recDress: "पारंपरिक परिधान",
+        curtainTap: "पर्दा उठाइए ✨",
+        passTop: "शाही मेहमान पास",
+        passDefault: "आप और आपका परिवार",
+        passSub: "कुंदन एवं रेशमी · स्वागत समारोह",
+        passNum: "१७",
+        passMon: "मार्च २०२७",
+        recDir: "स्वागत समारोह का रास्ता",
+        locTitle: "मंडप तक का सफ़र",
+        locSub: "विवाह स्थल तक का सफ़र देखें। मानचित्र खोलने के लिए चित्र पर टैप करें",
+        svgMandap: "शादी मंडप",
+        svgYou: "आप 🏠",
+        svgRd90: "९० फ़ीट रोड",
+        svgRd04: "रोड नं. ०४",
+        svgArea: "इंदिरा नगर",
+        svgCity: "पटना",
+        svgNote: "सांकेतिक मानचित्र",
+        jIdle: "बारात निकलने वाली है…",
+        jDrive: "बारात चल पड़ी है… 🎺",
+        jArrived: "पहुँच गए! आपका स्वागत है 🙏",
+        againBtn: "↺ सफ़र दोबारा देखें",
+        venueAddr: "इंदिरा नगर रोड नं. ०४, ९० फ़ीट रोड के पास, पटना",
+        dirBtn: "रास्ता देखें",
+        copyBtn: "पता कॉपी करें",
+        copied: "पता कॉपी हो गया ✓",
+        copyFail: "पते को दबाकर कॉपी करें",
+        blessTitle: "आपका इंतज़ार रहेगा",
+        blessText: "आपकी उपस्थिति और आशीर्वाद से हमारा यह शुभ दिन और भी खास बनेगा।",
+        diyaSub: "आशीर्वाद के ५ दीये जलाएँ",
+        phoolBtn: "🌸 फूल बरसाएँ",
+        rsvpBtn: "✅ हम आएँगे",
+        rsvpMsg: "बधाई हो कुंदन एवं रेशमी! हम शादी में ज़रूर आएँगे। 🎉",
+        bnFlowers: n => `धन्यवाद! आपने ${hiNum(n)} बार फूल बरसाए 🌸`,
+        bnDiyas: "आपका आशीर्वाद मिल गया। धन्यवाद! 🙏",
+        footTitle: "हम आपके साथ इस ख़ुशी को मनाने का बेसब्री से इंतज़ार कर रहे हैं",
+        footFam: "सस्नेह, समस्त परिवार<br><b>श्री उपेंद्र प्रसाद एवं श्री सुनील प्रसाद</b>",
+        songBtn: "<b>♫</b> हमारा गीत",
+        playOn: "❚❚ संगीत",
+        playOff: "▶ संगीत",
+        playAriaOn: "संगीत रोकें",
+        playAriaOff: "संगीत चलाएँ",
+        langAria: "भाषा अंग्रेज़ी में बदलें",
+        spinAria: "लोड हो रहा है",
+        scAria: "दिल के साथ क और र बनाते हुए सितारे",
+        countAria: "फेरों तक की उलटी गिनती",
+        curtainAria: "पर्दा खोलें",
+        mapAria: "विवाह स्थल मानचित्र में खोलें",
+        swagatAria: "नमस्ते करते हुए दूल्हा और दुल्हन",
+        knotAria: "गठबंधन की गाँठ",
+        diyaAria: n => `दीया ${hiNum(n)} जलाएँ`,
+        altGanesh: "भगवान गणेश",
+        altCouple: "कुंदन एवं रेशमी",
+        altGroom: "कुंदन",
+        altBride: "रेशमी",
+        altCoupleSnow: "बर्फीले पहाड़ों के सामने साथ बैठे कुंदन एवं रेशमी",
+        altBrideSnow: "बर्फ में रेशमी",
+        vows: [
+          'पहला वचन: घर में अन्न और अपनापन कभी कम न हो।',
+          'दूसरा वचन: हर मुश्किल में एक-दूसरे की ताक़त बनेंगे।',
+          'तीसरा वचन: मेहनत और ईमानदारी से घर में बरकत लाएँगे।',
+          'चौथा वचन: दोनों परिवारों को एक परिवार मानेंगे।',
+          'पाँचवाँ वचन: आने वाली पीढ़ी को प्यार और संस्कार देंगे।',
+          'छठा वचन: सुख और दुख, हर मौसम में साथ रहेंगे।',
+          'सातवाँ वचन: उम्र भर सबसे पक्के दोस्त रहेंगे।'
+        ]
+      }
+    };
+    const hiNum = s => lang === 'hi' ? String(s).replace(/[0-9]/g, d => '०१२३४५६७८९'[d]) : String(s);
+    let lang = 'en';
+    try {
+      const qLang = new URLSearchParams(location.search).get('lang');
+      lang = (qLang === 'hi' || qLang === 'en') ? qLang : (localStorage.getItem('inv_lang') === 'hi' ? 'hi' : 'en');
+    } catch (_) { }
+    const tr = () => I18N[lang];
+    let jState = 'idle', lastBn = '';
 
     /* ---- art, drawn once to images ---- */
     const cv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')] };
@@ -2799,11 +3137,13 @@
     /* ---- scratch to reveal ---- */
     const foil = $('#foil'), X = foil.getContext('2d'); let down = null, moves = 0, done = false;
     function paintFoil() {
+      X.globalCompositeOperation = 'source-over';
       const g = X.createLinearGradient(0, 0, 600, 660);
       ['#9a6f1f', '#f7e19a', '#c4972f', '#fff0b8', '#a57b27'].forEach((c, i) => g.addColorStop(i / 4, c)); X.fillStyle = g; X.fillRect(0, 0, 600, 660);
       for (let i = 0; i < 900; i++) { X.fillStyle = i % 2 ? '#ffffff55' : '#6b4a1044'; X.fillRect(rnd(0, 600), rnd(0, 660), 3, 3) }
       X.strokeStyle = '#6e1f2f'; X.lineWidth = 3; X.strokeRect(30, 30, 540, 600);
-      X.fillStyle = '#5a1526'; X.textAlign = 'center'; X.font = '600 52px "Playfair Display",serif'; X.fillText('Scratch here', 300, 320); X.font = '600 28px Montserrat,sans-serif'; X.fillText('✨ shubh tithi ✨', 300, 380);
+      const t = tr(), hf = lang === 'hi' ? '"Noto Serif Devanagari","Nirmala UI",serif' : '"Playfair Display",serif', bf = lang === 'hi' ? '"Noto Sans Devanagari","Nirmala UI",sans-serif' : 'Montserrat,sans-serif';
+      X.fillStyle = '#5a1526'; X.textAlign = 'center'; X.font = `600 52px ${hf}`; X.fillText(t.foilTop, 300, 320); X.font = `600 28px ${bf}`; X.fillText(t.foilBot, 300, 380);
     }
     function reveal() { if (done) return; done = true; $('#scr').classList.add('done'); $('#reveal').style.visibility = 'hidden'; const b = $('#scr').getBoundingClientRect(); drop(70, b.top + b.height / 2); fireworks(5) }
     function at(e) { const b = foil.getBoundingClientRect(); return [(e.clientX - b.left) * 600 / b.width, (e.clientY - b.top) * 660 / b.height] }
@@ -2829,40 +3169,56 @@
     for (let i = 0; i < 7; i++) { const e = document.createElement('i'); e.className = 'lan'; const d = rnd(13, 24); e.style.cssText = `left:${[3, 14, 26, 70, 81, 90, 50][i]}%;animation-duration:${d}s;animation-delay:-${rnd(0, d)}s;opacity:${i == 6 ? .45 : .9};scale:${rnd(.6, 1.1)}`; sky.append(e) }
     function guestName() {
       let g = ''; try { g = new URLSearchParams(location.search).get('to') || decodeURIComponent(location.hash.slice(1)).replace(/[-+_]/g, ' ') } catch (_) { }
-      g = g.trim().slice(0, 30); if (g) $('#pname').textContent = g; $('#guest').textContent = g ? `Priya ${g}, aap saadar aamantrit hain` : 'Aap saadar aamantrit hain'; fit();
+      g = g.trim().slice(0, 30); $('#pname').textContent = g || tr().passDefault; $('#guest').textContent = g ? tr().guestNamed(g) : tr().guestDefault; fit();
     }
     addEventListener('hashchange', guestName);
     /* ---- apna WhatsApp number yahan likhein, jaise "9198XXXXXXXX" ---- */
     const FAMILY_WHATSAPP = "";
-    $('#rsvp').href = `https://wa.me/${FAMILY_WHATSAPP}?text=` + encodeURIComponent('Badhai ho Kundan & Reshami! Hum shaadi mein zaroor aayenge. 🎉');
+    function setRsvp() { $('#rsvp').href = `https://wa.me/${FAMILY_WHATSAPP}?text=` + encodeURIComponent(tr().rsvpMsg); }
+    setRsvp();
     let blessings = 0;
-    $('#phool').onclick = () => { drop(80); $('#bn').textContent = `Dhanyavaad! Aapne ${++blessings} baar phool barsaye 🌸` };
+    $('#phool').onclick = () => { drop(80); blessings++; lastBn = 'flowers'; $('#bn').textContent = tr().bnFlowers(blessings) };
 
     /* ---- countdown and calendar ---- */
     const WHEN = Date.parse('2027-03-15T19:00:00+05:30'), cb = $$('#count b');
     function count() {
       let s = Math.max(0, (WHEN - Date.now()) / 1000 | 0);
-      [s / 86400 | 0, s / 3600 % 24 | 0, s / 60 % 60 | 0, s % 60].forEach((v, i) => { const t = i ? String(v).padStart(2, '0') : String(v), e = cb[i]; if (e.textContent !== t) { e.textContent = t; e.classList.remove('tick'); void e.offsetWidth; e.classList.add('tick') } });
+      [s / 86400 | 0, s / 3600 % 24 | 0, s / 60 % 60 | 0, s % 60].forEach((v, i) => { const t = hiNum(i ? String(v).padStart(2, '0') : String(v)), e = cb[i]; if (e.textContent !== t) { e.textContent = t; e.classList.remove('tick'); void e.offsetWidth; e.classList.add('tick') } });
     }
     count(); setInterval(count, 1000);
-    const TITLE = "Kundan & Reshami – Wedding";
-    $('#cal').href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(TITLE) + "&dates=20270315T133000Z/20270315T183000Z&location=" + encodeURIComponent(VENUE) + "&details=" + encodeURIComponent("Baraat & Pheras. Pheras at 7:00 PM. Dress: festive, red & gold.");
-    if (window.self === window.top) { /* file downloads only work outside an embedded preview */
-      const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//invite//EN', 'BEGIN:VEVENT', 'UID:kundan-reshami-20270315', 'DTSTAMP:20260101T000000Z', 'DTSTART:20270315T133000Z', 'DTEND:20270315T183000Z', 'SUMMARY:' + TITLE, 'LOCATION:' + VENUE.replace(/,/g, '\\,'), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
-      $('#cal2').href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics); $('#cal2').style.display = 'inline-block';
+    function setCalLinks() {
+      const t = tr();
+      $('#cal').href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(t.calTitle) + "&dates=20270315T133000Z/20270315T183000Z&location=" + encodeURIComponent(t.calLoc) + "&details=" + encodeURIComponent(t.calDesc);
+      if (window.self === window.top) { /* file downloads only work outside an embedded preview */
+        const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//invite//EN', 'BEGIN:VEVENT', 'UID:kundan-reshami-20270315', 'DTSTAMP:20260101T000000Z', 'DTSTART:20270315T133000Z', 'DTEND:20270315T183000Z', 'SUMMARY:' + t.calTitle, 'DESCRIPTION:' + t.calDesc, 'LOCATION:' + t.calLoc.replace(/,/g, '\\,'), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+        $('#cal2').href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
+        $('#cal2').setAttribute('download', t.calFile);
+        $('#cal2').style.display = 'inline-block';
+      }
     }
+    setCalLinks();
     $('#copy').onclick = async function () {
       const t = $('#addr').textContent; let ok = false;
       try { await navigator.clipboard.writeText(t); ok = true } catch (_) {
         const a = document.createElement('textarea'); a.value = t; a.readOnly = true; a.style.cssText = 'position:fixed;opacity:0'; document.body.append(a); a.select(); a.setSelectionRange(0, 999); try { ok = document.execCommand('copy') } catch (_) { } a.remove();
       }
-      this.textContent = ok ? 'Address copied ✓' : 'Press and hold the address'; setTimeout(() => this.textContent = 'Copy address', 2500);
+      this.textContent = ok ? tr().copied : tr().copyFail; setTimeout(() => this.textContent = tr().copyBtn, 2500);
     };
 
     /* ---- first page: always fits one screen ---- */
     function fit() { const f = $('#fit'), box = f.parentElement; f.style.transform = ''; const k = (box.clientHeight - 50) / f.offsetHeight; if (k < 1) f.style.transform = `scale(${k})` }
     addEventListener('resize', () => { size(); fit() });
-    $$('[data-type]').forEach(h => { const t = h.textContent; h.setAttribute('aria-label', t); h.innerHTML = [...t].map(c => `<i aria-hidden="true">${c}</i>`).join('') });
+    function renderTyped(showNow) {
+      $$('[data-type]').forEach(h => {
+        const t = tr()[h.dataset.type];
+        h.setAttribute('aria-label', t);
+        const cls = showNow ? ' class="in"' : '';
+        h.innerHTML = lang === 'hi'
+          ? `<i${cls} aria-hidden="true">${t}</i>`
+          : [...t].map(c => `<i${cls} aria-hidden="true">${c}</i>`).join('');
+      });
+    }
+    renderTyped(false);
     const wait = ms => new Promise(r => setTimeout(r, ms));
     async function hero() {
       for (const el of $('#fit').children) {
@@ -2873,11 +3229,24 @@
 
     /* ---- rasm stage: each function has its own ritual ---- */
     const RASM = [
-      { k: 'tilak', ic: '🪔', tab: 'Tilak', n: 'Tilak', d: 'Wednesday · 10 March 2027', p: 'Time & place to be shared soon', dr: ['Traditional · Beige', '#d9c3a0'], ask: 'Dulhe raja par tap karke tilak lagayein', win: 'Tilak ho gaya! Dulhe raja khush 😊', goal: 5 },
-      { k: 'haldi', ic: '🌼', tab: 'Haldi', n: 'Haldi', d: 'Sunday · 14 March 2027', p: 'Time & place to be shared soon', dr: ['Wear yellow', '#f4c20d'], ask: 'Dulha-dulhan ko ungli se haldi lagayein', win: 'Dono par haldi ka rang chadh gaya! 💛', goal: 60 },
-      { k: 'baraat', ic: '🥁', tab: 'Baraat', n: 'Baraat & Pheras', d: 'Monday · 15 March 2027 · 7:00 PM', p: 'Indira Nagar Road No. 04, near 90 Feet Road, Patna', dr: ['Festive · Red & Gold', 'linear-gradient(135deg,#b3122b 50%,#d4a72c 50%)'], ask: 'Tap karke dhol bajaiye aur nachaiye 🔊', win: 'Baraat jhoom uthi! 🎺', goal: 10 },
-      { k: 'reception', ic: '✨', tab: 'Reception', n: 'Reception', d: 'Wednesday · 17 March 2027 · 7:00 PM', p: 'Naya Tola, Gaurichak, Patna – 07', dr: ['Traditional dress code', ''], ask: 'Tap karke jodi par roshni aur phool barsayein', win: 'Kya jodi hai! ✨', goal: 8 }
+      {
+        k: 'tilak', ic: '🪔', tab: 'Tilak', n: 'Tilak', d: 'Wednesday · 10 March 2027', p: 'Time & place to be shared soon', dr: ['Traditional · Beige', '#d9c3a0'], ask: 'Dulhe raja par tap karke tilak lagayein', win: 'Tilak ho gaya! Dulhe raja khush 😊', goal: 5,
+        hi: { tab: 'तिलक', n: 'तिलक', d: 'बुधवार · १० मार्च २०२७', p: 'समय और स्थान शीघ्र सूचित किया जाएगा', dr: 'पारंपरिक परिधान · बेज रंग', ask: 'दूल्हे राजा पर टैप करके तिलक लगाएँ', win: 'तिलक हो गया! दूल्हे राजा ख़ुश हैं 😊' }
+      },
+      {
+        k: 'haldi', ic: '🌼', tab: 'Haldi', n: 'Haldi', d: 'Sunday · 14 March 2027', p: 'Time & place to be shared soon', dr: ['Wear yellow', '#f4c20d'], ask: 'Dulha-dulhan ko ungli se haldi lagayein', win: 'Dono par haldi ka rang chadh gaya! 💛', goal: 60,
+        hi: { tab: 'हल्दी', n: 'हल्दी', d: 'रविवार · १४ मार्च २०२७', p: 'समय और स्थान शीघ्र सूचित किया जाएगा', dr: 'पीले वस्त्र पहनें', ask: 'दूल्हा-दुल्हन को उँगली से हल्दी लगाएँ', win: 'दोनों पर हल्दी का रंग चढ़ गया! 💛' }
+      },
+      {
+        k: 'baraat', ic: '🥁', tab: 'Baraat', n: 'Baraat & Pheras', d: 'Monday · 15 March 2027 · 7:00 PM', p: 'Indira Nagar Road No. 04, near 90 Feet Road, Patna', dr: ['Festive · Red & Gold', 'linear-gradient(135deg,#b3122b 50%,#d4a72c 50%)'], ask: 'Tap karke dhol bajaiye aur nachaiye 🔊', win: 'Baraat jhoom uthi! 🎺', goal: 10,
+        hi: { tab: 'बारात', n: 'बारात एवं फेरे', d: 'सोमवार · १५ मार्च २०२७ · शाम ७:०० बजे', p: 'इंदिरा नगर रोड नं. ०४, ९० फ़ीट रोड के पास, पटना', dr: 'उत्सव परिधान · लाल और सुनहरा', ask: 'टैप करके ढोल बजाएँ और नचाएँ 🔊', win: 'बारात झूम उठी! 🎺' }
+      },
+      {
+        k: 'reception', ic: '✨', tab: 'Reception', n: 'Reception', d: 'Wednesday · 17 March 2027 · 7:00 PM', p: 'Naya Tola, Gaurichak, Patna – 07', dr: ['Traditional dress code', ''], ask: 'Tap karke jodi par roshni aur phool barsayein', win: 'Kya jodi hai! ✨', goal: 8,
+        hi: { tab: 'स्वागत', n: 'स्वागत समारोह', d: 'बुधवार · १७ मार्च २०२७ · शाम ७:०० बजे', p: 'नया टोला, गौरीचक, पटना – ०७', dr: 'पारंपरिक परिधान', ask: 'टैप करके जोड़ी पर रोशनी और फूल बरसाएँ', win: 'क्या खूबसूरत जोड़ी है! ✨' }
+      }
     ];
+    const rt = (R, f) => lang === 'hi' ? R.hi[f] : (f === 'dr' ? R.dr[0] : R[f]);
     const rc = $('#rc'), C = rc.getContext('2d'); C.setTransform(2, 0, 0, 2, 0, 0);
     let cur = 0, st, rraf = 0, ac = null;
     const layer = cv(340, 320);
@@ -3186,19 +3555,25 @@
     new IntersectionObserver(es => { rseen = es[0].isIntersecting; cancelAnimationFrame(rraf); if (rseen) rraf = requestAnimationFrame(frame) }).observe($('#stg'));
     function status() {
       const R = RASM[cur], v = Math.min(1, st.n / R.goal); $('#mtr').style.transform = `scaleX(${v})`;
-      $('#rdo').textContent = v >= 1 ? R.win : R.ask;
+      $('#rdo').textContent = v >= 1 ? rt(R, 'win') : rt(R, 'ask');
       if (v >= 1 && !st.won) { st.won = true; const b = rc.getBoundingClientRect(); drop(60, b.top + b.height / 2); fireworks(cur >= 2 ? 6 : 3) }
+    }
+    function renderRasmText() {
+      const R = RASM[cur];
+      $$('#path button').forEach((b, k) => { b.innerHTML = `<span>${RASM[k].ic}</span>${rt(RASM[k], 'tab')}`; b.classList.toggle('on', k == cur); b.setAttribute('aria-pressed', k == cur) });
+      $('#rn').textContent = rt(R, 'n'); $('#rd').textContent = rt(R, 'd'); $('#rp').textContent = rt(R, 'p');
+      $('#rdr').innerHTML = (R.dr[1] ? `<i class="sw" style="background:${R.dr[1]}"></i>` : '👗 ') + rt(R, 'dr');
+      rc.setAttribute('aria-label', rt(R, 'ask'));
+      if (st) $('#rdo').textContent = (st.n / R.goal) >= 1 ? rt(R, 'win') : rt(R, 'ask');
     }
     function show(i) {
       cur = (i + 4) % 4; const R = RASM[cur]; st = { n: 0, fx: [], hit: -999, won: false }; layer[1].clearRect(0, 0, 340, 320);
-      $$('#path button').forEach((b, k) => { b.classList.toggle('on', k == cur); b.setAttribute('aria-pressed', k == cur) });
-      $('#rn').textContent = R.n; $('#rd').textContent = R.d; $('#rp').textContent = R.p;
-      $('#rdr').innerHTML = (R.dr[1] ? `<i class="sw" style="background:${R.dr[1]}"></i>` : '👗 ') + R.dr[0];
-      rc.classList.toggle('rub', R.k == 'haldi'); rc.setAttribute('aria-label', R.ask);
+      renderRasmText();
+      rc.classList.toggle('rub', R.k == 'haldi');
       const g = $('#stg'); g.classList.remove('turn'); void g.offsetWidth; g.classList.add('turn'); status();
       C.clearRect(0, 0, 340, 320); SCENE[R.k](performance.now());
     }
-    RASM.forEach((R, i) => { const b = document.createElement('button'); b.innerHTML = `<span>${R.ic}</span>${R.tab}`; b.onclick = () => show(i); $('#path').append(b) });
+    RASM.forEach((R, i) => { const b = document.createElement('button'); b.innerHTML = `<span>${R.ic}</span>${rt(R, 'tab')}`; b.onclick = () => show(i); $('#path').append(b) });
     function thump() {
       try {
         ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume();
@@ -3247,12 +3622,12 @@
       posts.forEach((p, i) => p.classList.toggle('lit', k > (i + .5) / posts.length));
     }
     function drive() {
-      cancelAnimationFrame(jraf); $('#map').classList.remove('arrived'); $('#jmsg').textContent = 'Baraat chal padi hai… 🎺';
+      cancelAnimationFrame(jraf); $('#map').classList.remove('arrived'); jState = 'driving'; $('#jmsg').textContent = tr().jDrive;
       let k = 0, prev = performance.now();
       (function step(now) {
         k = Math.min(1, k + Math.max(0, Math.min(now - prev, 50)) / 6000); prev = now; pose(k);
         if (k < 1) return jraf = requestAnimationFrame(step);
-        $('#map').classList.add('arrived'); $('#jmsg').textContent = 'Pahunch gaye! Aapka swagat hai 🙏';
+        $('#map').classList.add('arrived'); jState = 'arrived'; $('#jmsg').textContent = tr().jArrived;
         const bx = $('#map').getBoundingClientRect(); if (bx.bottom > 100 && bx.top < H - 100) fireworks(5);
       })(prev);
     }
@@ -3274,7 +3649,14 @@
     function buildStars() {
       SW = sc.clientWidth; const d = Math.min(devicePixelRatio || 1, 2); sc.width = SW * d; sc.height = 220 * d; S.setTransform(d, 0, 0, d, 0, 0);
       const [c, x] = cv(340, 220); x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#000';
-      x.font = '600 128px Montserrat,sans-serif'; x.fillText('K', 62, 112); x.fillText('R', 278, 112); x.font = '90px serif'; x.fillText('\u2665', 170, 116);
+      if (lang === 'hi') {
+        x.font = '700 120px "Noto Serif Devanagari","Nirmala UI",serif';
+        x.fillText('क', 62, 114); x.fillText('र', 278, 114);
+      } else {
+        x.font = '600 128px Montserrat,sans-serif';
+        x.fillText('K', 62, 112); x.fillText('R', 278, 112);
+      }
+      x.font = '90px serif'; x.fillText('\u2665', 170, 116);
       const px = x.getImageData(0, 0, 340, 220).data, k = SW / 340; stars = [];
       for (let y = 0; y < 220; y += 6) for (let i = 0; i < 340; i += 6) if (px[(y * 340 + i) * 4 + 3] > 128) stars.push({ tx: i * k, ty: 110 + (y - 110) * k, x: rnd(0, SW), y: rnd(0, 220), ph: rnd(0, 6), heart: i > 115 && i < 225 });
     }
@@ -3295,33 +3677,37 @@
     }, { threshold: .25 }).observe(sc);
 
     /* ---- saat phere ---- */
-    const VOWS = ['Pehla vachan: ghar mein ann aur apnapan kabhi kam na ho.', 'Doosra vachan: har mushkil mein ek doosre ki taaqat banenge.', 'Teesra vachan: mehnat aur imaandari se ghar mein barkat layenge.', 'Chautha vachan: dono parivaron ko ek parivaar maanenge.', 'Paanchva vachan: aane wali peedhi ko pyaar aur sanskaar denge.', 'Chhatha vachan: sukh aur dukh, har mausam mein saath rahenge.', 'Saatvan vachan: umar bhar sabse pakke dost rahenge.'];
     let phera = 0, turning = false;
+    function renderPhereText() {
+      const t = tr();
+      if (phera === 0) { $('#vow').textContent = t.vowInit; $('#pbtn').textContent = t.pbtnFirst; }
+      else if (phera === 7) { $('#vow').textContent = t.vows[6] + t.vowDone; $('#pbtn').textContent = t.pbtnAgain; }
+      else { $('#vow').textContent = t.vows[phera - 1]; $('#pbtn').textContent = t.pbtnNext(phera + 1); }
+    }
     function place(a) { [['#o1', 0], ['#o2', -.85]].forEach(([id, off]) => { const t = a + off + 2.0; $(id).style.transform = `translate(${Math.cos(t) * 108}px,${Math.sin(t) * 108}px)` }) }
     place(0);
     $('#pbtn').onclick = () => {
       if (turning) return;
-      if (phera == 7) { phera = 0; $$('#dots i').forEach(d => d.classList.remove('lit')); $('#vow').textContent = 'Shubh agni ke saakshi mein…'; $('#pbtn').textContent = '🔥 Pehla phera lein'; return }
+      if (phera == 7) { phera = 0; $$('#dots i').forEach(d => d.classList.remove('lit')); renderPhereText(); return }
       turning = true; const t0 = performance.now();
       (function step(now) {
         const k = Math.max(0, Math.min(1, (now - t0) / 1600)); place((k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2) * 6.283);
         if (k < 1) return requestAnimationFrame(step);
-        turning = false; $$('#dots i')[phera].classList.add('lit'); const v = $('#vow'); v.textContent = VOWS[phera]; v.classList.remove('pop'); void v.offsetWidth; v.classList.add('pop'); phera++;
+        turning = false; $$('#dots i')[phera].classList.add('lit'); const v = $('#vow'); phera++; renderPhereText(); v.classList.remove('pop'); void v.offsetWidth; v.classList.add('pop');
         const b = $('#ring').getBoundingClientRect(); drop(24, b.top + b.height / 2);
-        if (phera == 7) { fireworks(7); drop(90); v.textContent = v.textContent + ' 💞 Saat phere poore!'; $('#pbtn').textContent = '↺ Phir se' } else $('#pbtn').textContent = `🔥 Phera ${phera + 1} / 7`;
+        if (phera == 7) { fireworks(7); drop(90); }
       })(t0);
     };
 
     /* ---- diyas, milan meter, reveals ---- */
     for (let i = 0; i < 5; i++) {
       const d = document.createElement('button'); d.className = 'diya'; d.setAttribute('aria-label', 'Light diya ' + (i + 1));
-      d.onclick = () => { d.classList.add('lit'); if ($$('.diya.lit').length == 5) { fireworks(5); $('#bn').textContent = 'Aapka aashirwad mil gaya. Dhanyavaad! 🙏' } };
+      d.onclick = () => { d.classList.add('lit'); if ($$('.diya.lit').length == 5) { fireworks(5); lastBn = 'diyas'; $('#bn').textContent = tr().bnDiyas } };
       $('#diyas').append(d);
     }
     addEventListener('scroll', () => {
-      const m = document.documentElement.scrollHeight - innerHeight || 1, p = Math.min(1, scrollY / (m - 20));
-      const pr = $('#phere').getBoundingClientRect();
-      $('#milan').classList.toggle('show', opened && scrollY > innerHeight * .6 && !['#phere', '#fest', '#reception', '#loc'].some(q => { const b = $(q).getBoundingClientRect(); return b.top < innerHeight * .6 && b.bottom > innerHeight * .4 }));
+      const m = document.documentElement.scrollHeight - innerHeight || 1, p = Math.min(1, Math.max(0, scrollY / Math.max(1, m - 20)));
+      $('#milan').classList.toggle('show', opened);
       $('#milan img.a').style.transform = `translateX(${p * 48}px)`; $('#milan img.b').style.transform = `translateX(${-p * 48}px)`;
       $('#milan').classList.toggle('met', p > .97);
     }, { passive: true });
@@ -3333,10 +3719,55 @@
     let music = null, fadeTimer = 0;
     const playBtn = $('#play');
     function label() {
-      if (!music) return;
-      playBtn.textContent = music.paused ? '▶ Music' : '❚❚ Music';
-      playBtn.setAttribute('aria-label', music.paused ? 'Play music' : 'Pause music');
+      const t = tr();
+      if (!music) { playBtn.textContent = t.playOff; return; }
+      playBtn.textContent = music.paused ? t.playOff : t.playOn;
+      playBtn.setAttribute('aria-label', music.paused ? t.playAriaOff : t.playAriaOn);
     }
+    function applyLang(next, save = true) {
+      lang = next === 'hi' ? 'hi' : 'en';
+      document.documentElement.lang = lang;
+      const t = tr();
+      document.title = t.title;
+      $$('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if (t[k] !== undefined) el.textContent = t[k]; });
+      $$('[data-i18n-html]').forEach(el => { const k = el.dataset.i18nHtml; if (t[k] !== undefined) el.innerHTML = t[k]; });
+      $('#book').setAttribute('aria-label', t.bookAria);
+      $('#langBtn').setAttribute('aria-label', t.langAria);
+      const sp = $('.spin'); if (sp) sp.setAttribute('aria-label', t.spinAria);
+      $('#sc').setAttribute('aria-label', t.scAria);
+      $('#count').setAttribute('aria-label', t.countAria);
+      $('#curtain').setAttribute('aria-label', t.curtainAria);
+      $('#map').setAttribute('aria-label', t.mapAria);
+      $('#swagat').setAttribute('aria-label', t.swagatAria);
+      $('#knot').setAttribute('aria-label', t.knotAria);
+      $$('.diya').forEach((d, i) => d.setAttribute('aria-label', t.diyaAria(i + 1)));
+      $$('img.gan').forEach(im => { if (im.alt) im.alt = t.altGanesh; });
+      const hc = $('.jharokha img'); if (hc) hc.alt = t.altCouple;
+      if ($('#o1')) $('#o1').alt = t.altGroom;
+      if ($('#o2')) $('#o2').alt = t.altBride;
+      const pImgs = $$('.pola img');
+      if (pImgs[0]) pImgs[0].alt = t.altCoupleSnow;
+      if (pImgs[1]) pImgs[1].alt = t.altGroom;
+      if (pImgs[2]) pImgs[2].alt = t.altBrideSnow;
+      $$('#langBtn span').forEach(s => s.classList.toggle('on', s.dataset.l === lang));
+      if (ready && !opened) $('#hint').innerHTML = `<span class="pulse">${t.hint}</span>`;
+      renderTyped(opened);
+      guestName();
+      setRsvp();
+      setCalLinks();
+      count();
+      if (stars.length) buildStars();
+      if (!done && moves === 0) paintFoil();
+      renderRasmText();
+      renderPhereText();
+      $('#jmsg').textContent = jState === 'driving' ? t.jDrive : jState === 'arrived' ? t.jArrived : t.jIdle;
+      if (lastBn === 'flowers') $('#bn').textContent = t.bnFlowers(blessings);
+      else if (lastBn === 'diyas') $('#bn').textContent = t.bnDiyas;
+      label();
+      fit();
+      if (save) { try { localStorage.setItem('inv_lang', lang); } catch (_) { } }
+    }
+    $('#langBtn').onclick = () => applyLang(lang === 'en' ? 'hi' : 'en');
     function loadSong() {
       return new Promise(resolve => {
         const a = new Audio();
@@ -3396,7 +3827,7 @@
       $('#intro').classList.add('open'); await wait(1200);
       drop(60); await wait(600);
       $('#intro').classList.add('gone'); document.body.classList.remove('lock'); scrollTo(0, 0);
-      $('#deco').classList.add('bloomed'); (music ? playBtn : $('#song')).classList.add('show'); hero(); swing(); fireworks(6);
+      $('#deco').classList.add('bloomed'); $('#milan').classList.add('show'); (music ? playBtn : $('#song')).classList.add('show'); hero(); swing(); fireworks(6);
       await wait(1000); $('#intro').remove();
     }
     $('#book').onclick = openBook;
@@ -3405,7 +3836,7 @@
 
     /* ---- preload everything, then invite the tap ---- */
     (async () => {
-      size(); makePetals();
+      size(); makePetals(); applyLang(lang, false);
       const R = [rose(0), rose(1), rose(2)], G = {};[2, 3, 5].forEach(n => G[n] = garland(n));
       const gan = ganesh();
       $$('[data-g]').forEach(e => { e.src = gan; e.height = Math.round((e.width || 90) * 1.08); e.removeAttribute('height') });
@@ -3423,7 +3854,8 @@
       const imgs = Promise.all($$('img').map(i => i.decode ? i.decode().catch(() => { }) : 0));
       await Promise.race([Promise.all([fonts, imgs, loadSong()]).catch(() => { }), wait(8000)]);
       paintFoil(); guestName(); show(0);
-      $('#hint').innerHTML = '<span class="pulse">✨ Darwaza kholne ke liye tap karein ✨</span>'; ready = true;
+      ready = true; applyLang(lang, false);
+      $('#hint').innerHTML = `<span class="pulse">${tr().hint}</span>`;
       if ('IntersectionObserver' in window) {
         const vis = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('off', !e.isIntersecting)));
         $$('section').forEach(s => vis.observe(s));
